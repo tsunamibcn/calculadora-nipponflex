@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Calculadora de Ganancias NIPPONFLEX · Bono de Equipo</title><style>
+:root{color-scheme:light;--ink:#17263d;--muted:#58677b;--blue:#1257bb;--line:#dce4ef;--bg:#edf3fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1120px;margin:auto;padding:28px 20px 44px}header{margin-bottom:22px;text-align:center}h1{font-size:clamp(28px,4vw,44px);line-height:1.13;color:#174eae;margin:12px 0 6px;letter-spacing:-.04em}h2{font-size:19px;margin:0 0 16px}p{margin:8px 0}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.13em;color:#476283}.sub{color:var(--muted)}.warning{border:1px solid #e8c77c;background:#fff8e6;border-radius:12px;padding:13px 16px;color:#684c16;font-size:13px;margin:16px 0}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 3px 12px #203c6010}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}label{display:block;font-size:13px;font-weight:650}.fields input{width:100%;margin-top:7px;padding:12px;border:1px solid #b6c8df;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:19px;font-weight:650}input:focus-visible,button:focus-visible{outline:2px solid #4186dc;outline-offset:3px}.hint{font-size:12px;font-weight:400;color:var(--muted);display:block;margin-top:5px}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}button{border:1px solid #c1d2e8;background:#f4f8fc;color:#1952a0;padding:10px 14px;border-radius:8px;font:inherit;font-weight:650;cursor:pointer}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}.metric{border-radius:14px;padding:20px;color:white;background:#1257bb;min-width:0}.metric:nth-child(2){background:#7042c4}.metric:nth-child(3){background:#ac5918}.metric small{font-weight:600;display:block}.num{font-size:clamp(22px,3.8vw,36px);font-weight:800;line-height:1.2;overflow-wrap:anywhere;letter-spacing:-.03em}.metric p{font-size:12px;opacity:.94;margin:5px 0 0}.total{background:#08775e;color:white;border-radius:16px;padding:22px;text-align:center;margin-bottom:16px}.total .num{font-size:clamp(32px,5vw,50px);margin:7px 0}.total p{font-size:13px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #e5ecf4;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#f1f5fa;color:#536780}tfoot td{font-weight:750;color:#1257bb;border-bottom:0;border-top:2px solid #b6c8df;background:#edf3fa}.excluded{color:#7b8797;background:#f7f9fc}.note{font-size:13px;color:var(--muted)}footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}footer button{font-size:12px;margin-top:10px}dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 28px));max-height:calc(100dvh - 28px);box-shadow:0 20px 90px #0e203466;color:var(--ink);overflow:auto}dialog::backdrop{background:#182737b5}.modalhead{background:linear-gradient(110deg,#c35f0d,#b72e37);color:white;padding:19px 24px;font-size:21px;font-weight:750}.modalbody{padding:21px 24px}.modalbody ol{padding-left:22px;font-size:14px;margin:18px 0}.modalbody li{padding-bottom:8px}.alert{background:#fff1ec;border-left:3px solid #c34532;padding:12px 14px;font-size:14px;color:#743524;border-radius:5px}.consent{display:flex;align-items:flex-start;gap:10px;background:#f4f7fa;border:1px solid var(--line);padding:12px;border-radius:8px;font-size:14px}.consent input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#08775e}.continue{width:100%;background:#08775e;color:white;border:0;margin-top:14px;padding:13px}.continue:disabled{background:#dce4e4;color:#687b7b;cursor:not-allowed}body.locked{overflow:hidden}body.locked main{visibility:hidden}@media(max-width:720px){main{padding:18px 12px}.fields{grid-template-columns:1fr 1fr;gap:12px}.cards{grid-template-columns:1fr 1fr;gap:10px}.metric{padding:15px}.metric:last-child{grid-column:1/-1}.panel{padding:16px}.total{padding:18px 12px}.modalbody{padding:16px}.modalhead{padding:16px;font-size:19px}}@media(max-width:360px){.fields,.cards{grid-template-columns:1fr}}
+.bonus-subtitle{font-size:clamp(20px,3vw,26px);font-weight:750;color:#344054;line-height:1.3;margin:10px 0 0}.header-warning{text-align:center}.header-warning strong,.header-warning span{display:block}.header-warning strong{font-size:15px;margin-bottom:4px}
+.fields input[aria-invalid=true]{border-color:#b42318}
+#error{color:#a12015}
+@media(max-width:720px){.fields label:last-child,.metric:nth-child(2){grid-column:1/-1}.metric:nth-child(2){grid-row:2}.metric:last-child{grid-column:auto}.fields label{display:flex;flex-direction:column}.fields input{margin-top:auto}.fields label span:first-child{padding-bottom:7px}table{font-size:12px}th,td{padding:10px 3px}}
+@media(max-width:480px){.fields{grid-template-columns:1fr}.tablewrap{margin:0 -10px}table{font-size:11px}th,td{padding:10px 2px}}
+</style></head><body class="locked"><dialog id="notice" aria-labelledby="notice-title"><div class="modalhead" id="notice-title">⚠ Aviso importante</div><div class="modalbody"><div class="alert"><strong>Simulación educativa, no oficial.</strong><br>Los resultados son cálculos hipotéticos, no ganancias reales, típicas ni garantizadas.</div><ol>
+<li>Solo se simula el Bono de Equipo (S.F.E.) de NIPPONFLEX en los tres primeros niveles. No se verifican todas las condiciones de calificación del plan.</li>
+<li>Se supone una duplicación uniforme. Cada persona incorpora el mismo número de distribuidores y todos venden la misma cantidad mensual.</li>
+<li>La base de cálculo son las ventas mensuales en euros sin IVA. Esta hipótesis está pendiente de confirmación contractual.</li>
+<li>Las comisiones brutas no incluyen gastos, impuestos ni devoluciones. Los ingresos reales podrían ser inferiores o nulos.</li>
+<li>Consulta el plan vigente antes de tomar decisiones. Esta herramienta no ofrece asesoramiento financiero ni jurídico.</li></ol><label class="consent"><input type="checkbox" id="accept"><span>He leído y comprendido las limitaciones de esta simulación.</span></label><button class="continue" id="continue" type="button" disabled>Continuar a la calculadora</button><p class="note">No se registra la aceptación ni se recopilan datos.</p></div></dialog><main id="app" inert><header><h1>Calculadora de Ganancias NIPPONFLEX</h1><p class="sub bonus-subtitle">Bono de Equipo</p></header><div class="warning header-warning"><strong>⚠️ Herramienta de simulación educativa</strong><span>Los resultados son estimaciones teóricas y no garantizan ganancias reales.</span></div>
+<section class="panel"><h2>Parámetros de simulación</h2><div class="fields"><label><span>Directos por persona</span><input id="direct" type="number" min="0" max="10" required value="2"><span class="hint">De 0 a 10 distribuidores.</span></label>
+<label><span>Niveles de profundidad</span><input id="depth" type="number" min="1" max="3" required value="3"><span class="hint">De 1 a 3 niveles.</span></label>
+<label><span>Ventas mensuales por distribuidor</span><input id="sales" inputmode="decimal" required value="1.000"><span class="hint">Euros sin IVA · Ejemplo 1.000,50</span></label>
+</div><div id="error" role="alert"></div>
+<div class="actions"><span class="note">Duplicación uniforme · Base de cálculo pendiente de confirmación contractual.</span><button id="reset" type="button">Restablecer ejemplo</button></div></section><div class="cards" aria-live="polite"><div class="metric"><small>Distribuidores</small><div class="num" id="network">—</div><p>Red sin incluirte</p></div><div class="metric"><small>Ventas del equipo</small><div class="num" id="volume">—</div><p>Volumen mensual sin IVA</p></div><div class="metric"><small>Niveles</small><div class="num" id="paidlevels">—</div><p>Profundidad simulada</p></div></div>
+<section class="total" aria-live="polite"><small>BONO DE EQUIPO</small><div class="num" id="total">—</div><p>Comisión mensual bruta simulada</p></section>
+<section class="panel"><h2>Desglose del Bono de Equipo</h2><div class="tablewrap"><table><thead><tr><th>Nivel</th><th>Distribuidores</th><th>Volumen</th><th>%</th><th>Comisión</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><td>Total</td><td id="countSum">—</td><td id="salesSum">—</td><td>—</td><td id="bonusSum">—</td></tr></tfoot></table></div><p class="note">Las comisiones se redondean al céntimo en cada nivel y después se suman.</p></section><footer>Simulación educativa no oficial · Sin recopilación de datos personales.<br><button id="showNotice" type="button">Volver a leer el aviso</button></footer></main><noscript>Activa JavaScript para utilizar la calculadora.</noscript><script>
+const rates = [6,4,2];
+const $ = id => document.getElementById(id);
+const integer = new Intl.NumberFormat('es-ES',{useGrouping:'always'});
+function euros(cents, fixed=false){
+  const fraction = cents % 100n;
+  return integer.format(cents/100n) + (fixed || fraction ? ','+String(fraction).padStart(2,'0') : '') + ' €';
+}
+function parseSales(value){
+  const raw = value.trim();
+  if (!/^(?:\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)$/.test(raw)) return null;
+  const normalized = /^\d{1,3}\.\d{3}/.test(raw) ? raw.replaceAll('.','') : raw;
+  const [whole,part=''] = normalized.split(/[.,]/);
+  return BigInt(whole)*100n + BigInt(part.padEnd(2,'0'));
+}
+function buildNetwork(direct,depth,sales){
+  return Array.from({length:depth},(_,i)=>{
+    const people = direct ** (i+1);
+    return {level:i+1,people,volume:BigInt(people)*sales};
+  });
+}
+function teamBonus(network){
+  return network.map(row=>{
+    const rate = rates[row.level-1];
+    const commission = (row.volume*BigInt(rate)+50n)/100n;
+    return {...row,rate,commission};
+  });
+}
+const fields = ['direct','depth','sales'].map($);
+function render(){
+  const [d,l,v] = fields;
+  const sales = parseSales(v.value);
+  const errors = [
+    d.validity.valid ? '' : 'Indica de 0 a 10 directos en números enteros.',
+    l.validity.valid ? '' : 'Elige 1, 2 o 3 niveles.',
+    sales === null ? 'Introduce ventas de 0 € o más con hasta dos decimales. Usa la coma para los céntimos.' : ''
+  ];
+  fields.forEach((field,i)=>field.setAttribute('aria-invalid',String(!!errors[i])));
+  $('error').textContent = errors.join(' ').trim();
+  const ids = ['network','volume','paidlevels','total','countSum','salesSum','bonusSum'];
+  if(errors.some(Boolean)){
+    ids.forEach(id=>$(id).textContent='—');
+    $('rows').replaceChildren();
+    return;
+  }
+  const network = buildNetwork(d.valueAsNumber,l.valueAsNumber,sales);
+  const rows = teamBonus(network);
+  const count = integer.format(rows.reduce((n,r)=>n+r.people,0));
+  const volume = euros(rows.reduce((n,r)=>n+r.volume,0n));
+  const bonus = euros(rows.reduce((n,r)=>n+r.commission,0n),true);
+  [count,volume,rows.length,bonus,count,volume,bonus].forEach((value,i)=>$(ids[i]).textContent=value);
+  $('rows').replaceChildren();
+  for(const row of rows){
+    const tr = $('rows').insertRow();
+    for(const value of [row.level,integer.format(row.people),euros(row.volume),row.rate+' %',euros(row.commission,true)])
+      tr.insertCell().textContent=value;
+  }
+}
+fields.forEach(field=>field.addEventListener('input',render));
+$('reset').onclick=()=>{
+  fields.forEach(field=>field.value=field.defaultValue);
+  render();
+};
+function openNotice(){$('accept').checked=false;$('continue').disabled=true;$('app').inert=true;document.body.classList.add('locked');$('notice').showModal();}$('notice').addEventListener('cancel',e=>e.preventDefault());$('accept').addEventListener('change',()=>{$('continue').disabled=!$('accept').checked});$('continue').addEventListener('click',()=>{if(!$('accept').checked)return;$('notice').close();$('app').inert=false;document.body.classList.remove('locked');$('direct').focus();});$('showNotice').addEventListener('click',openNotice);render();openNotice();
+</script></body></html>
+
