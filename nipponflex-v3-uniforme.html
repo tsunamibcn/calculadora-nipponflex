@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Calculadora de Ganancias NIPPONFLEX V3 · Equipo y Liderazgo</title><style>
+:root{color-scheme:light;--ink:#17263d;--muted:#58677b;--blue:#1257bb;--line:#dce4ef;--bg:#edf3fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1120px;margin:auto;padding:28px 20px 44px}header{margin-bottom:22px;text-align:center}h1{font-size:clamp(28px,4vw,44px);line-height:1.13;color:#174eae;margin:12px 0 6px;letter-spacing:-.04em}h2{font-size:19px;margin:0 0 16px}p{margin:8px 0}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.13em;color:#476283}.sub{color:var(--muted)}.warning{border:1px solid #e8c77c;background:#fff8e6;border-radius:12px;padding:13px 16px;color:#684c16;font-size:13px;margin:16px 0}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 3px 12px #203c6010}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}label{display:block;font-size:13px;font-weight:650}.fields input{width:100%;margin-top:7px;padding:12px;border:1px solid #b6c8df;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:19px;font-weight:650}input:focus-visible,button:focus-visible{outline:2px solid #4186dc;outline-offset:3px}.hint{font-size:12px;font-weight:400;color:var(--muted);display:block;margin-top:5px}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}button{border:1px solid #c1d2e8;background:#f4f8fc;color:#1952a0;padding:10px 14px;border-radius:8px;font:inherit;font-weight:650;cursor:pointer}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}.metric{border-radius:14px;padding:20px;color:white;background:#1257bb;min-width:0}.metric:nth-child(2){background:#7042c4}.metric:nth-child(3){background:#ac5918}.metric small{font-weight:600;display:block}.num{font-size:clamp(22px,3.8vw,36px);font-weight:800;line-height:1.2;overflow-wrap:anywhere;letter-spacing:-.03em}.metric p{font-size:12px;opacity:.94;margin:5px 0 0}.total{background:#08775e;color:white;border-radius:16px;padding:22px;text-align:center;margin-bottom:16px}.total .num{font-size:clamp(32px,5vw,50px);margin:7px 0}.total p{font-size:13px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #e5ecf4;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#f1f5fa;color:#536780}tfoot td{font-weight:750;color:#1257bb;border-bottom:0;border-top:2px solid #b6c8df;background:#edf3fa}.excluded{color:#7b8797;background:#f7f9fc}.note{font-size:13px;color:var(--muted)}footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}footer button{font-size:12px;margin-top:10px}dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 28px));max-height:calc(100dvh - 28px);box-shadow:0 20px 90px #0e203466;color:var(--ink);overflow:auto}dialog::backdrop{background:#182737b5}.modalhead{background:linear-gradient(110deg,#c35f0d,#b72e37);color:white;padding:19px 24px;font-size:21px;font-weight:750}.modalbody{padding:21px 24px}.modalbody ol{padding-left:22px;font-size:14px;margin:18px 0}.modalbody li{padding-bottom:8px}.alert{background:#fff1ec;border-left:3px solid #c34532;padding:12px 14px;font-size:14px;color:#743524;border-radius:5px}.consent{display:flex;align-items:flex-start;gap:10px;background:#f4f7fa;border:1px solid var(--line);padding:12px;border-radius:8px;font-size:14px}.consent input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#08775e}.continue{width:100%;background:#08775e;color:white;border:0;margin-top:14px;padding:13px}.continue:disabled{background:#dce4e4;color:#687b7b;cursor:not-allowed}body.locked{overflow:hidden}body.locked main{visibility:hidden}@media(max-width:720px){main{padding:18px 12px}.fields{grid-template-columns:1fr 1fr;gap:12px}.cards{grid-template-columns:1fr 1fr;gap:10px}.metric{padding:15px}.metric:last-child{grid-column:1/-1}.panel{padding:16px}.total{padding:18px 12px}.modalbody{padding:16px}.modalhead{padding:16px;font-size:19px}}@media(max-width:360px){.fields,.cards{grid-template-columns:1fr}}
+.bonus-subtitle{font-size:clamp(20px,3vw,26px);font-weight:750;color:#344054;line-height:1.3;margin:10px 0 0}.header-warning{text-align:center}.header-warning strong,.header-warning span{display:block}.header-warning strong{font-size:15px;margin-bottom:4px}
+.fields input[aria-invalid=true]{border-color:#b42318}
+#error{color:#a12015}
+@media(max-width:720px){.fields label:last-child,.metric:nth-child(2){grid-column:1/-1}.metric:nth-child(2){grid-row:2}.metric:last-child{grid-column:auto}.fields label{display:flex;flex-direction:column}.fields input{margin-top:auto}.fields label span:first-child{padding-bottom:7px}table{font-size:12px}th,td{padding:10px 3px}}
+@media(max-width:480px){.fields{grid-template-columns:1fr}.tablewrap{margin:0 -10px}table{font-size:11px}th,td{padding:10px 2px}}
+main{max-width:1240px}
+.fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fields input,.fields select,td input{min-width:0;width:100%;border:1px solid #b6c8df;border-radius:8px;padding:10px;background:white;color:var(--ink);font:600 16px system-ui}
+.fields input,.fields select{display:block;height:46px;margin:6px 0 0}
+input:disabled{background:#f0f3f8;color:#51627a}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:#1257bb;color:white;border-color:#1257bb}
+.check{margin-top:14px;display:flex;align-items:center;gap:8px}
+.check input{width:18px;height:18px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1.4fr 1.4fr;gap:14px;margin-bottom:16px}
+.metrics b{display:block;font-size:19px;overflow-wrap:anywhere}
+.metrics small{color:var(--muted)}
+.cards{grid-template-columns:1fr 1fr}
+.metric .num{font-size:clamp(22px,3vw,34px)}
+.metric{grid-column:auto!important;grid-row:auto!important}
+.total .num{font-size:clamp(26px,4vw,44px)}
+summary{font-weight:700;cursor:pointer;color:#174eae}
+table{font-size:13px;width:100%}
+th,td{padding:10px 6px}
+td input{width:100px;text-align:right;font-size:15px;padding:8px 5px}
+td:first-child,th:first-child{position:sticky;left:0;background:#f1f5fa}
+.team{color:#1257bb}.lead{color:#6931b9}
+td:last-child{font-weight:750;color:#08775e}
+td input.manual{border-color:#8759c5;background:#f8f3ff}
+[aria-invalid=true]{outline:2px solid #bf3024}
+#error{font-weight:600;margin-top:8px}
+#guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:8px}
+#guide div{background:#f2f6fc;padding:10px;border-radius:8px;font-size:14px}
+#guide b{display:block;color:#6931b9}
+@media(max-width:850px){.fields,.metrics{grid-template-columns:1fr 1fr}.fields label:last-child{grid-column:auto}.fields label{display:block}}
+@media(max-width:600px){.fields,.cards{grid-template-columns:1fr}.metric{padding:14px}.actions button{flex-grow:1}.metrics b{font-size:16px}h1{font-size:26px}.actions{gap:7px}td input{font-size:16px}}
+.step{display:flex;align-items:center;gap:6px;margin-top:6px}
+.step button{height:46px;font-size:18px;padding:0 16px}
+.fields .step input{margin:0;text-align:center}
+.restart{padding-top:25px}.restart button{width:100%;height:46px}
+#guide div.active{background:#6333b4;color:white}#guide .active b{color:white}
+#guide .active b:after{content:" · Seleccionado";font-weight:500}
+@media(min-width:850px){#guide{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.restart{padding:0}#guide{grid-template-columns:1fr}#guide div{display:flex;justify-content:space-between;gap:6px}#guide b{text-align:right}}
+</style></head><body class="locked"><dialog id="notice" aria-labelledby="notice-title"><div class="modalhead" id="notice-title">⚠ Aviso importante</div><div class="modalbody"><div class="alert"><strong>Simulación educativa, no oficial.</strong><br>Los resultados son cálculos hipotéticos, no ganancias reales, típicas ni garantizadas.</div><ol>
+<li>La V3 suma dos bonos hipotéticos. Equipo aplica el 6 %, 4 % y 2 % a las ventas sin IVA de los tres primeros niveles.</li>
+<li>Liderazgo aplica el porcentaje elegido a las ventas sin IVA en todos los niveles. La acumulación, la profundidad y las bases están pendientes de confirmación contractual.</li>
+<li>La duplicación es uniforme en toda la red. Elegir un rango no acredita su cumplimiento. No se aplican diferenciales ni cortes por línea.</li>
+<li>Los importes brutos excluyen gastos, impuestos y devoluciones. Consulta el plan oficial antes de tomar decisiones.</li>
+</ol><label class="consent"><input type="checkbox" id="accept"><span>He leído y comprendido las limitaciones de esta simulación.</span></label><button class="continue" id="continue" type="button" disabled>Continuar a la calculadora</button><p class="note">No se registra la aceptación ni se recopilan datos.</p></div></dialog><main id="app" inert><header><h1>Calculadora de Ganancias NIPPONFLEX</h1><p class="sub bonus-subtitle">Bono de Equipo + Bono de Liderazgo</p></header>
+<div class="warning header-warning"><strong>V3 · Simulación uniforme de Equipo y Liderazgo</strong>Ambos bonos se simulan sobre el 100 % de las ventas sin IVA, sin diferenciales ni cortes. Las bases, la acumulación y la profundidad están por confirmar.</div>
+<section class="panel"><h2>Parámetros de simulación</h2>
+<div class="fields">
+<label>Directos por persona<input id="direct" type="number" min="0" max="10" value="2" required><span class="hint">De 0 a 10. Igual en todos los niveles.</span></label>
+<label>Niveles de profundidad<span class="step"><button type="button" aria-label="Eliminar último nivel" id="remove">−</button><input type="number" id="depth" min="1" max="100" value="3" required><button type="button" id="add" aria-label="Añadir nivel">+</button></span><span class="hint">De 1 a 100 niveles simulados.</span></label>
+<label>Ventas por distribuidor (€)<input id="sales" inputmode="decimal" value="1.000"><span class="hint">Importe mensual sin IVA.</span></label>
+<label>Rango simulado<select id="rank"></select></label>
+<label>Liderazgo (%)<input type="number" id="rate" required step="0.01"><span id="range" class="hint"></span></label>
+<div class="restart"><button id="reset">Reiniciar simulación</button></div>
+</div>
+<div role="alert" id="error"></div></section>
+<section aria-live="polite">
+<div class="metrics panel"><div><small>Distribuidores</small><b id="network"></b></div><div><small>Niveles</small><b id="levels"></b></div><div><small>Ventas mensuales</small><b id="volume"></b></div><div><small>Rango simulado</small><b id="chosen"></b></div></div>
+<div class="cards"><div class="metric"><small>Bono de Equipo</small><div class="num" id="team"></div><p>6 %, 4 % y 2 % en los tres primeros niveles</p></div>
+<div class="metric"><small>Bono de Liderazgo</small><div class="num" id="lead"></div><p id="leadNote"></p></div></div>
+<div class="total"><small>TOTAL COMISIONES ESTIMADAS</small><div class="num" id="total"></div><p>Importe bruto mensual hipotético · Sin garantía de ingresos</p></div></section>
+<section class="panel"><h2>Organización por niveles</h2>
+<p class="note">Ventas y base individuales en euros. Desliza la tabla horizontalmente para ver todas las columnas.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Desglose por nivel">
+<table><thead><tr><th>Nivel</th><th>Distribuidores</th><th>Ventas</th><th class="team">% Equipo</th><th class="team">Bono Equipo</th><th class="lead">% Liderazgo</th><th class="lead">Bono Liderazgo</th><th>Total</th></tr></thead>
+<tbody id="rows"></tbody><tfoot id="foot"></tfoot></table></div>
+<p class="note">El total de distribuidores te excluye. Cada bono se redondea al céntimo por nivel antes de sumar. Las proyecciones de crecimiento pueden superar el tamaño de una población real.</p></section>
+<section class="panel"><h2>Rangos y requisitos de cualificación</h2>
+<p>Seleccionar un rango solo cambia el porcentaje simulado. Los requisitos de puntos, distribuidores, rangos del equipo y lateralidad están pendientes de verificación para todos los rangos.</p>
+<div id="guide"></div><p class="note">Los intervalos permiten explorar hipótesis sin asignar porcentajes oficiales a subrangos. El intervalo de Brillante requiere especial verificación.</p></section>
+<footer>Simulación educativa independiente · Sin recopilación de datos personales<br><button id="showNotice">Volver a leer el aviso</button></footer></main>
+<noscript>Activa JavaScript para simular los bonos.</noscript><script>
+const rates = [6,4,2];
+const $ = id => document.getElementById(id);
+const integer = new Intl.NumberFormat('es-ES',{useGrouping:'always'});
+function euros(cents, fixed=false){
+  const fraction = cents % 100n;
+  return integer.format(cents/100n) + (fixed || fraction ? ','+String(fraction).padStart(2,'0') : '') + ' €';
+}
+function parseSales(value){
+  const raw = value.trim();
+  if (!/^(?:\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)$/.test(raw)) return null;
+  const normalized = /^\d{1,3}\.\d{3}/.test(raw) ? raw.replaceAll('.','') : raw;
+  const [whole,part=''] = normalized.split(/[.,]/);
+  return BigInt(whole)*100n + BigInt(part.padEnd(2,'0'));
+}
+const ranks=[
+ ['Distribuidor independiente',0,0],['Master',1,1],['Ejecutivo',3,3],['Zafiro',5,5],
+ ['Rubí I – II',7,8],['Diamante I – III',10,12],['Brillante I – III',10,16],
+ ['Brillante Presidente I – V',18,22],['Presidente Diamond I – V',23,27]
+];
+const percent=n=>n.toLocaleString('es-ES')+' %';
+for(const [name,min,max] of ranks){
+ const label=min===max?percent(min):min+' – '+percent(max);
+ $('rank').add(new Option(name,name));
+ $('guide').insertAdjacentHTML('beforeend','<div>'+name+'<b>'+label+'</b></div>');
+}
+function setRank(){
+ const [name,min,max]=ranks[$('rank').selectedIndex];
+ Object.assign($('rate'),{min,max,value:min,disabled:min===max});
+ $('range').textContent=min===max?'Porcentaje fijo para la simulación.':
+ 'Hipótesis entre '+min+' y '+max+' %.'+(name.startsWith('Brillante I')?' Intervalo por verificar.':'');
+ $('chosen').textContent=name;
+}
+function calculateLevel(level,people,sale,base,bps){
+ const volume=people*sale, eligible=people*base;
+ const rate=rates[level-1]??0;
+ const team=(volume*BigInt(rate)+50n)/100n;
+ const lead=(eligible*bps+5000n)/10000n;
+ return {people,volume,eligible,rate,team,lead,total:team+lead};
+}
+function mark(input,valid){
+ input.setAttribute('aria-invalid',String(!valid));
+ return valid;
+}
+function render(){
+ const depth=$('depth').valueAsNumber, rate=$('rate').valueAsNumber;
+ const sale=parseSales($('sales').value);
+ const validDepth=mark($('depth'),$('depth').validity.valid);
+ const valid=[validDepth,mark($('direct'),$('direct').validity.valid),mark($('sales'),sale!==null),mark($('rate'),$('rate').validity.valid)].every(Boolean);
+ $('remove').disabled=!validDepth||depth<=1;
+ $('add').disabled=!validDepth||depth>=100;
+ Array.from($('guide').children).forEach((el,i)=>el.classList.toggle('active',i===$('rank').selectedIndex));
+ $('rows').replaceChildren();
+ const sum={people:0n,volume:0n,eligible:0n,team:0n,lead:0n,total:0n};
+ let people=1n;
+ if(valid)for(let level=1;level<=depth;level++){
+  people*=BigInt($('direct').valueAsNumber);
+  const result=calculateLevel(level,people,sale,sale,BigInt(Math.round(rate*100)));
+  const tr=$('rows').insertRow();
+  for(const key in sum)sum[key]+=result[key];
+  [level+'º',integer.format(people),euros(result.volume),percent(result.rate),euros(result.team,true),percent(rate),euros(result.lead,true),euros(result.total,true)]
+   .forEach((value,i)=>{
+    const cell=tr.insertCell();
+    cell.textContent=value;
+    if(i===3||i===4)cell.className='team';
+    if(i===5||i===6)cell.className='lead';
+   });
+ }
+ $('error').textContent=valid?'':'Revisa las casillas marcadas. Usa enteros para personas y niveles, e importes positivos o cero con hasta dos decimales. Respeta el intervalo del rango.';
+ $('levels').textContent=validDepth?depth:'—';
+ $('network').textContent=valid?integer.format(sum.people):'—';
+ for(const key of ['volume','team','lead','total'])$(key).textContent=valid?euros(sum[key],key!=='volume'):'—';
+ $('leadNote').textContent=valid?percent(rate)+' sobre '+euros(sum.eligible)+' de base acumulada':'—';
+ $('foot').replaceChildren();
+ const foot=$('foot').insertRow();
+ for(const id of ['Total','network','volume','','team','','lead','total'])foot.insertCell().textContent=$(id)?.textContent??id;
+}
+
+function resetAll(){
+ for(const id of ['direct','depth','sales'])$(id).value=$(id).defaultValue;
+ $('rank').selectedIndex=0;
+ setRank();render();
+}
+$('rank').onchange=()=>{setRank();render()};
+for(const id of ['direct','depth','sales','rate'])$(id).oninput=render;
+$('add').onclick=()=>{$('depth').stepUp();render()};
+$('remove').onclick=()=>{$('depth').stepDown();render()};
+$('reset').onclick=resetAll;
+function openNotice(){$('accept').checked=false;$('continue').disabled=true;$('app').inert=true;document.body.classList.add('locked');$('notice').showModal();}$('notice').addEventListener('cancel',e=>e.preventDefault());$('accept').addEventListener('change',()=>{$('continue').disabled=!$('accept').checked});$('continue').addEventListener('click',()=>{if(!$('accept').checked)return;$('notice').close();$('app').inert=false;document.body.classList.remove('locked');$('direct').focus();});$('showNotice').addEventListener('click',openNotice);resetAll();openNotice();
+</script></body></html>
+
+
